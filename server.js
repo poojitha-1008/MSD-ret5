@@ -14,13 +14,13 @@ let books=[{
     price:5000
 }]
 app.get("/",(req,res)=>{
-    res.render("books.ejs",{books})
+    res.send("working")
 })
 app.get('/books',(req,res)=>{
-    res.render("books.ejs",{books});
+    res.send({books});
 })
 app.get('/books/new',(req,res)=>{
-    res.render('new.ejs')
+    res.json('new.ejs')
 })
 app.post('/books',(req,res)=>{
     let {title,author,price} = req.body;
